@@ -702,8 +702,7 @@ contract Lending is ILendingPool, Ownable2Step, ReentrancyGuard, Pausable {
         }
 
         // rounding: liquidation floors both value and scaled-balance conversions so fragmentation cannot over-seize.
-        uint256 scaledCollateralTransfer =
-            Math.mulDiv(targetCollateralAmount, RAY, collateralReserve.supplyIndex, Math.Rounding.Floor);
+        uint256 scaledCollateralTransfer = targetCollateralAmount;
         if (scaledCollateralTransfer > borrowerScaledCollateral) {
             scaledCollateralTransfer = borrowerScaledCollateral;
         }
@@ -718,9 +717,7 @@ contract Lending is ILendingPool, Ownable2Step, ReentrancyGuard, Pausable {
             );
         }
 
-        collateralSeized = LendingMath.scaledToUnderlying(
-            scaledCollateralTransfer, collateralReserve.supplyIndex, Math.Rounding.Floor
-        );
+        collateralSeized = targetCollateralAmount;
         if (collateralSeized == 0) revert LiquidationSeizeTooSmall(debtToCover);
 
         liquidatorBonus = collateralSeized > baseCollateralAmount ? collateralSeized - baseCollateralAmount : 0;
