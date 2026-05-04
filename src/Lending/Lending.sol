@@ -157,8 +157,8 @@ contract Lending is ILendingPool, Ownable2Step, ReentrancyGuard, Pausable {
             _removeCollateralAsset(msg.sender, asset);
         }
 
-        if (_userHasDebt(msg.sender)) {
-            (,,, uint256 healthFactor) = _getUserAccountData(msg.sender);
+        if (_userHasDebt(to)) {
+            (,,, uint256 healthFactor) = _getUserAccountData(to);
             if (healthFactor < MIN_HEALTH_FACTOR) revert HealthFactorBelowThreshold(healthFactor);
         }
 
