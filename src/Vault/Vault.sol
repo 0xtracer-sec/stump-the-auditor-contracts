@@ -585,7 +585,7 @@ contract Vault is IVault, Ownable2Step, ReentrancyGuard, Pausable {
     /// @param decimals The token decimals.
     /// @return amount The token-native amount.
     function _fromWad(uint256 wadAmount, uint8 decimals) internal pure returns (uint256 amount) {
-        return _fromWad(wadAmount, decimals, Math.Rounding.Floor);
+        return _fromWad(wadAmount, decimals, decimals == 0 ? Math.Rounding.Ceil : Math.Rounding.Floor);
     }
 
     function _fromWad(uint256 wadAmount, uint8 decimals, Math.Rounding rounding)
