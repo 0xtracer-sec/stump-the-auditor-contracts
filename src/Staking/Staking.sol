@@ -265,8 +265,8 @@ contract Staking is IStaking, Ownable2Step, ReentrancyGuard, Pausable {
         uint256 newRewardRate;
         if (block.timestamp >= reward.periodFinish) {
             reward.queuedPenalty = 0;
-            newRewardRate = Math.mulDiv(amount, PRECISION, reward.rewardsDuration);
-            newPeriodFinish = _currentTimePlus(reward.rewardsDuration);
+            newRewardRate = Math.mulDiv(amount, PRECISION, MIN_REWARD_DURATION);
+            newPeriodFinish = _currentTimePlus(uint64(MIN_REWARD_DURATION));
         } else {
             uint256 remaining = reward.periodFinish - block.timestamp;
             uint256 leftoverRewards = Math.mulDiv(remaining, reward.rewardRate, PRECISION);
